@@ -1,18 +1,17 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MessageService } from './message-service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
+  imports: [AsyncPipe],
   template: `
-    <p>The count is: {{ count }}</p>
+    @let message= message$ | async;    
+    <p>{{ message }}</p>
   `,
   styleUrl: './app.scss'
 })
 export class App {
-  count = 0;
-  cd = inject(ChangeDetectorRef);
-  interval = setInterval(() => {
-    this.count++;
-    this.cd.markForCheck();
-  }, 1000);
-
+  message$ = inject(MessageService)
+    .getMessage();
 }
