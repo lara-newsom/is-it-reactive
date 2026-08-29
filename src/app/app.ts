@@ -18,9 +18,6 @@ export class App {
   };
 
   changeDetails() {
-    this.child = {
-      ...this.child,
-      age: this.child.age + 1
-    };
+    this.child.age = this.child.age + 1;
   }
 }
