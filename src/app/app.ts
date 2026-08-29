@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -9,9 +9,10 @@ import { Component } from '@angular/core';
 })
 export class App {
   count = 0;
+  cd = inject(ChangeDetectorRef);
   interval = setInterval(() => {
     this.count++;
-
+    this.cd.markForCheck();
   }, 1000);
 
 }
