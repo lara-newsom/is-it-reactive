@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
-import { map, of } from 'rxjs';
+import { map, of, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { toObservable } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
@@ -20,12 +21,13 @@ export class App {
     else this.id.set(1);
   }
 
-  selected$ =this.items$.pipe(
-    map((items) => {
-      return items.find((item) => {
-        return item.id === this.id();
+  selected$ = toObservable(this.id).pipe(
+    switchMap((id) => this.items$.pipe(
+      map((items) => {
+        return items.find((item) => {
+          return item.id === id;
+        })
       })
-    })
-  );
+  )));
 
 }
