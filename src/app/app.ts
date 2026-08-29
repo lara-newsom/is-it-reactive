@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, effect } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +11,8 @@ import { Component, signal } from '@angular/core';
 export class App {
   name = signal<string>('George');
   change() {this.name.set('Georgina')};
+
+  effect(() => {
+    console.log(this.name())
+  });
 }
