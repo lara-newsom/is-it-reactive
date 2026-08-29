@@ -11,8 +11,9 @@ import { Component, signal, effect } from '@angular/core';
 export class App {
   name = signal<string>('George');
   change() {this.name.set('Georgina')};
-
-  effect(() => {
-    console.log(this.name())
-  });
+  constructor() {
+    effect(() => {
+      console.log(this.name());
+    });
+  }
 }
