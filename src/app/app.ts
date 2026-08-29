@@ -9,10 +9,12 @@ import { Component, signal, effect, computed } from '@angular/core';
   styleUrl: './app.scss'
 })
 export class App {
-  firstName = 'George';
-  lastName = 'Johnson';
+  firstName = signal('George');
+  lastName = signal('Johnson');
   fullName = computed(() => {
-    return `${this.firstName} ${this.lastName}`;
+    return `${this.firstName()} ${this.lastName()}`;
   });
-  change() {this.firstName = 'Georgina'};
+  change() {
+    this.firstName.set('Georgina')
+  };
 }
