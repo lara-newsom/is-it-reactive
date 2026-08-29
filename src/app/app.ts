@@ -1,17 +1,23 @@
-import { Component, inject } from '@angular/core';
-import { MessageService } from './message-service';
-import { AsyncPipe } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { Child } from './child/child';
 
 @Component({
   selector: 'app-root',
-  imports: [AsyncPipe],
+  imports: [Child],
   template: `
-    @let message= message$ | async;    
-    <p>{{ message }}</p>
+    <app-child [child]=child/>
+    <button 
+      (click)="changeDetails()">Happy Birthday!</button>
   `,
   styleUrl: './app.scss'
 })
 export class App {
-  message$ = inject(MessageService)
-    .getMessage();
+  child = {
+    name: 'Henry',
+    age: 1,
+  };
+
+  changeDetails() {
+    this.child.age = this.child.age + 1;
+  }
 }
